@@ -1,0 +1,23 @@
+{
+  "name": "swap-thumbnail",
+  "version": "1.0.0",
+  "description": "AI thumbnail face swapping web app using Gemini 3 Pro Image Preview.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "gemini",
+    "image-editing",
+    "face-swap",
+    "thumbnail"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "latest",
+    "express": "latest",
+    "multer": "latest"
+  }
+}

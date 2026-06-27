@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Thumbnail Face Swap</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Gemini 3 Pro Image Preview</p>
+      <h1>AI Thumbnail Face Swap</h1>
+      <p class="subtitle">Upload a thumbnail and a portrait reference. The app swaps the face while preserving the original style, lighting, pose, text, and composition.</p>
+    </section>
+
+    <form id="swapForm" class="card">
+      <div class="upload-grid">
+        <label class="drop-zone" data-input="thumbnail">
+          <input id="thumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <span class="drop-title">Thumbnail image</span>
+          <span class="drop-copy">Drag & drop or click to upload JPG, PNG, WEBP</span>
+          <img id="thumbnailPreview" class="preview" alt="Thumbnail preview" hidden />
+        </label>
+
+        <label class="drop-zone" data-input="portrait">
+          <input id="portrait" name="portrait" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <span class="drop-title">Portrait/head image</span>
+          <span class="drop-copy">Drag & drop or click to upload JPG, PNG, WEBP</span>
+          <img id="portraitPreview" class="preview" alt="Portrait preview" hidden />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Extra instruction <small>(optional)</small></span>
+        <textarea id="instruction" name="instruction" rows="4" maxlength="1000" placeholder="Example: keep the original smile, preserve dramatic shadows, make it look cinematic..."></textarea>
+      </label>
+
+      <button id="generateBtn" class="primary" type="submit">Generate Face Swap</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="resultCard" class="card result-card" aria-live="polite">
+      <div class="result-heading">
+        <div>
+          <p class="section-kicker">Result preview</p>
+          <h2>Your generated thumbnail</h2>
+        </div>
+        <a id="downloadBtn" class="download is-disabled" download="face-swap-result.png" aria-disabled="true">Download result</a>
+      </div>
+      <div id="resultPlaceholder" class="result-placeholder">
+        <span class="placeholder-icon">✨</span>
+        <strong>Generated result will appear here</strong>
+        <p>Upload both images and click “Generate Face Swap” to preview the finished thumbnail in this section.</p>
+      </div>
+      <img id="resultImage" class="result-image" alt="Generated face swap result" hidden />
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
